@@ -25,7 +25,9 @@ from . import settings
 
 
 def health_check(request):
-    return JsonResponse({"status": "ok"}, status=200)
+    response = JsonResponse({"status": "ok"}, status=200)
+    response["Cache-Control"] = "no-store"
+    return response
 
 
 urlpatterns = [
@@ -42,7 +44,8 @@ urlpatterns = [
         "^inbox/notifications/", include(notifications.urls, namespace="notifications")
     ),
     path("i18n/", include("django.conf.urls.i18n")),
-    path("health/", health_check),
+    path("health", health_check, name="health-check"),
+    path("health/", health_check, name="health-check-slash"),
 ]
 
 # if settings.DEBUG:

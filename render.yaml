@@ -1,0 +1,71 @@
+services:
+  - type: web
+    name: horilla-hr
+    runtime: docker
+    plan: starter
+    dockerfilePath: ./Dockerfile
+    dockerCommand: ./render-start.sh
+    healthCheckPath: /health/
+    envVars:
+      - key: PYTHONUNBUFFERED
+        value: "1"
+      - key: DEBUG
+        value: "False"
+      - key: TIME_ZONE
+        value: Asia/Ho_Chi_Minh
+      - key: SECRET_KEY
+        sync: false
+      - key: ALLOWED_HOSTS
+        sync: false
+      - key: CSRF_TRUSTED_ORIGINS
+        sync: false
+      - key: DB_INIT_PASSWORD
+        sync: false
+      - key: DB_ENGINE
+        value: django.db.backends.postgresql
+      - key: DB_NAME
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        sync: false
+      - key: AWS_ACCESS_KEY_ID
+        sync: false
+      - key: AWS_SECRET_ACCESS_KEY
+        sync: false
+      - key: AWS_STORAGE_BUCKET_NAME
+        sync: false
+      - key: AWS_S3_REGION_NAME
+        value: auto
+      - key: AWS_S3_ENDPOINT_URL
+        sync: false
+      - key: AWS_S3_ADDRESSING_STYLE
+        value: path
+      - key: AWS_QUERYSTRING_AUTH
+        value: "False"
+      - key: AWS_S3_FILE_OVERWRITE
+        value: "False"
+      - key: DEFAULT_FILE_STORAGE
+        value: horilla.horilla_backends.PrivateMediaStorage
+      - key: MEDIA_URL
+        sync: false
+      - key: MEDIA_ROOT
+        sync: false
+      - key: NAMESPACE
+        value: media
+      - key: EMAIL_HOST
+        value: smtp.resend.com
+      - key: EMAIL_PORT
+        value: "587"
+      - key: EMAIL_HOST_USER
+        value: resend
+      - key: EMAIL_HOST_PASSWORD
+        sync: false
+      - key: EMAIL_USE_TLS
+        value: "True"
+      - key: DEFAULT_FROM_EMAIL
+        sync: false

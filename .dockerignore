@@ -1,4 +1,8 @@
 .github
+.env
+.venv
+env
+venv
 .gitignore
 *.md
 LICENSE

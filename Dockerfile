@@ -19,7 +19,7 @@ COPY --from=builder /install /usr/local
 
 COPY . .
 
-RUN chmod +x /app/entrypoint.sh
+RUN chmod +x /app/entrypoint.sh /app/render-start.sh
 
 EXPOSE 8000
 

@@ -116,6 +116,10 @@ if settings.env("AWS_ACCESS_KEY_ID", default=None):
     AWS_S3_REGION_NAME = settings.env("AWS_S3_REGION_NAME")
     DEFAULT_FILE_STORAGE = settings.env("DEFAULT_FILE_STORAGE")
     AWS_S3_ADDRESSING_STYLE = settings.env("AWS_S3_ADDRESSING_STYLE")
+    AWS_S3_ENDPOINT_URL = settings.env("AWS_S3_ENDPOINT_URL", default=None)
+    AWS_QUERYSTRING_AUTH = settings.env.bool("AWS_QUERYSTRING_AUTH", default=False)
+    AWS_DEFAULT_ACL = settings.env("AWS_DEFAULT_ACL", default=None)
+    AWS_S3_FILE_OVERWRITE = settings.env.bool("AWS_S3_FILE_OVERWRITE", default=False)
 
     settings.AWS_ACCESS_KEY_ID = AWS_ACCESS_KEY_ID
     settings.AWS_SECRET_ACCESS_KEY = AWS_SECRET_ACCESS_KEY
@@ -123,11 +127,17 @@ if settings.env("AWS_ACCESS_KEY_ID", default=None):
     settings.AWS_S3_REGION_NAME = AWS_S3_REGION_NAME
     settings.DEFAULT_FILE_STORAGE = DEFAULT_FILE_STORAGE
     settings.AWS_S3_ADDRESSING_STYLE = AWS_S3_ADDRESSING_STYLE
+    settings.AWS_QUERYSTRING_AUTH = AWS_QUERYSTRING_AUTH
+    settings.AWS_DEFAULT_ACL = AWS_DEFAULT_ACL
+    settings.AWS_S3_FILE_OVERWRITE = AWS_S3_FILE_OVERWRITE
+    if AWS_S3_ENDPOINT_URL:
+        settings.AWS_S3_ENDPOINT_URL = AWS_S3_ENDPOINT_URL
 
 
 if settings.env("AWS_ACCESS_KEY_ID", default=None) and "storages" in INSTALLED_APPS:
-    settings.MEDIA_URL = f"{settings.env('MEDIA_URL')}/{settings.env('NAMESPACE')}/"
-    settings.MEDIA_ROOT = f"{settings.env('MEDIA_ROOT')}/{settings.env('NAMESPACE')}/"
+    namespace = settings.env("NAMESPACE", default="media")
+    settings.MEDIA_URL = f"{settings.env('MEDIA_URL')}/{namespace}/"
+    settings.MEDIA_ROOT = f"{settings.env('MEDIA_ROOT')}/{namespace}/"
 
 
 # Default LDAP settings
